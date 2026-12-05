@@ -1,0 +1,91 @@
+{
+  "sources": {
+    "caiwx86/plugin.video.emby": {
+      "complete": true,
+      "fingerprint": "release:8e5777ebd0daf5b7fe1c54ba",
+      "packages": [
+        "plugin.service.emby-next-gen/plugin.service.emby-next-gen-12.5.3.28.zip"
+      ]
+    },
+    "caiwx86/plugin.video.filteredmovies": {
+      "complete": true,
+      "fingerprint": "release:c538160987a854d7363ab780",
+      "packages": [
+        "plugin.video.filteredmovies/plugin.video.filteredmovies-2.1.4.2.zip"
+      ]
+    },
+    "caiwx86/script.arcticfuse.focus": {
+      "complete": true,
+      "fingerprint": "release:9a93ad1074a1443fa699549d",
+      "packages": [
+        "script.arcticfuse.focus/script.arcticfuse.focus-1.5.0.zip"
+      ]
+    },
+    "caiwx86/service.misaka.danmaku": {
+      "complete": true,
+      "fingerprint": "release:cfd58d27daa79d0175a687be",
+      "packages": [
+        "service.misaka.danmaku/service.misaka.danmaku-0.1.1.zip"
+      ]
+    },
+    "caiwx86/skin.arctic.fuse.2": {
+      "complete": true,
+      "fingerprint": "release:aadc28e158d6fe514ab3ab7f",
+      "packages": [
+        "skin.arctic.fuse.2.cpm.mod/skin.arctic.fuse.2.cpm.mod-2.12.12-avdvplus.zip"
+      ]
+    },
+    "caiwx86/skin.arctic.fuse.3": {
+      "complete": true,
+      "fingerprint": "release:18176b9e1a507cab7ebd1190",
+      "packages": [
+        "script.aio.reboot/script.aio.reboot-1.0.0.zip",
+        "skin.arctic.fuse.3/skin.arctic.fuse.3-74.9.0.44.zip"
+      ]
+    },
+    "flhs0606/plugin.video.bili": {
+      "complete": true,
+      "fingerprint": "release:3aace2c2177a1a25cbf02ea9",
+      "packages": [
+        "plugin.video.bili/plugin.video.bili-0.7.0.zip"
+      ]
+    },
+    "flhs0606/systemtools": {
+      "complete": true,
+      "fingerprint": "branch:469ecea9fe2b46e89f14da782ad308db572f5052",
+      "packages": [
+        "plugin.program.systemtools/plugin.program.systemtools-1.0.9.zip"
+      ]
+    },
+    "forbxy/repository.forbxy": {
+      "complete": true,
+      "fingerprint": "release:57d9a31f185ec0ff089e1903",
+      "packages": [
+        "repository.forbxy.ghproxy/repository.forbxy.ghproxy-1.3.0.zip",
+        "repository.forbxy/repository.forbxy-1.3.0.zip"
+      ]
+    },
+    "signde/resource.images.mediaflags.signde": {
+      "complete": true,
+      "fingerprint": "release:96595276ba8d0753bcc58724",
+      "packages": [
+        "resource.images.mediaflags.signde/resource.images.mediaflags.signde-1.0.1.zip"
+      ]
+    },
+    "signde/script.tinyppi": {
+      "complete": true,
+      "fingerprint": "release:a9d7fcf1ce4d531efccaa04c",
+      "packages": [
+        "script.signde.tinyppi/script.signde.tinyppi-18.2.7.5.zip"
+      ]
+    },
+    "wabisabi926/plugin.video.themoviedb.helper": {
+      "complete": true,
+      "fingerprint": "release:84450dbe7afb90b57a6f2a6f",
+      "packages": [
+        "plugin.video.themoviedb.helper/plugin.video.themoviedb.helper-6.22.7.zip"
+      ]
+    }
+  },
+  "version": 1
+}
