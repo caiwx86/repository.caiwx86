@@ -1,0 +1,70 @@
+name: Update Addons.
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '0 * * * *' # Every hour
+
+# 同一时间只允许一个更新流程，避免并发 force-push 相互覆盖
+concurrency:
+  group: update-repo
+  cancel-in-progress: false
+
+jobs:
+  update-repo:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    permissions:
+      contents: write
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+
+      - name: Set up Python
+        uses: actions/setup-python@v7
+        with:
+          python-version: '3.10'
+
+      - name: Install dependencies
+        run: |
+          pip install requests
+
+      - name: Run Update Script
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python update_repo.py
+
+      - name: Generate Repository Index
+        run: |
+          python generate_repo.py
+
+      - name: Commit and Push changes
+        run: |
+          # 没有实际变化时直接结束，避免每小时产生空提交
+          if [ -z "$(git status --porcelain)" ]; then
+            echo "No changes to publish."
+            exit 0
+          fi
+
+          # 如果运行期间 master 已被其他人更新，放弃本次 force-push，避免覆盖新提交
+          git fetch origin master
+          if [ "$(git rev-parse origin/master)" != "$(git rev-parse HEAD)" ]; then
+            echo "master has changed since checkout; skipping push to avoid overwriting newer commits."
+            exit 0
+          fi
+
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+
+          # Switch to an orphan branch named 'latest_state'
+          git checkout --orphan latest_state
+
+          # Add all files
+          git add -A
+
+          # Commit current state
+          git commit -m "Auto-update addons (Clean History)"
+
+          # Force push this orphan branch to 'master' on remote
+          git push -f origin latest_state:master
